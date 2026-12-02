@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/60 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-surface;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Carte « verre dépoli » de la maquette */
+  .glass {
+    @apply border border-white/70 bg-white/70 shadow-glass backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/80 bg-glass/90 shadow-glass backdrop-blur-xl;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-eyebrow;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:pl-28 lg:pr-10;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .prose-legal h2 {
+    @apply mb-3 mt-10 font-serif text-2xl text-ink;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply leading-relaxed text-ink-soft;
+  }
+  .prose-legal ul {
+    @apply ml-5 list-disc space-y-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
